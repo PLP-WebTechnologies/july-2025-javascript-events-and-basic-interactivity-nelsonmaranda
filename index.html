@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Web Experience</title>
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ecf0f1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            color: white;
+        }
+
+        /* Interactive Elements Section */
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .section {
+            background: rgba(52, 73, 94, 0.9);
+            color: #ecf0f1;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .dark-mode h2 {
+            color: #3498db;
+            border-bottom-color: #e74c3c;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+
+        /* Counter Styles */
+        .counter-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .counter-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .counter-display {
+            color: #3498db;
+        }
+
+        .counter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #27ae60, #229954);
+            color: white;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        /* FAQ Styles */
+        .faq-item {
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .faq-item {
+            border-color: #34495e;
+        }
+
+        .faq-question {
+            background: #f8f9fa;
+            padding: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .faq-question {
+            background: #34495e;
+        }
+
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+
+        .dark-mode .faq-question:hover {
+            background: #4a6741;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .faq-answer {
+            background: #2c3e50;
+        }
+
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 200px;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        /* Tabs Styles */
+        .tabs-container {
+            margin: 20px 0;
+        }
+
+        .tab-buttons {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .dark-mode .tab-buttons {
+            border-bottom-color: #34495e;
+        }
+
+        .tab-button {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .tab-button.active {
+            color: #3498db;
+            border-bottom-color: #3498db;
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dark-mode .tab-content {
+            background: #34495e;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .dark-mode label {
+            color: #ecf0f1;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .dark-mode input,
+        .dark-mode select,
+        .dark-mode textarea {
+            background: #34495e;
+            border-color: #4a6741;
+            color: #ecf0f1;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .success {
+            color: #27ae60;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success.show {
+            display: block;
+        }
+
+        .input-valid {
+            border-color: #27ae60;
+        }
+
+        .input-invalid {
+            border-color: #e74c3c;
+        }
+
+        .form-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .dark-mode .form-success {
+            background: rgba(39, 174, 96, 0.2);
+            border-color: #27ae60;
+            color: #2ecc71;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .counter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tab-buttons {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+
+    <div class="container">
+        <header>
+            <h1>Interactive Web Experience</h1>
+            <p class="subtitle">Discover the power of JavaScript interactivity!</p>
+        </header>
+
+        <!-- Interactive Counter Section -->
+        <section class="section">
+            <h2>🎮 Interactive Counter Game</h2>
+            <div class="counter-container">
+                <div class="counter-display" id="counterDisplay">0</div>
+                <div class="counter-buttons">
+                    <button class="btn btn-success" id="incrementBtn">+ Increment</button>
+                    <button class="btn btn-danger" id="decrementBtn">- Decrement</button>
+                    <button class="btn btn-primary" id="resetBtn">🔄 Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section">
+            <h2>❓ Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is JavaScript event handling?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Event handling in JavaScript allows you to respond to user interactions like clicks, keyboard input, mouse movements, and more. It's the foundation of interactive web experiences!
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I validate forms with JavaScript?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Form validation involves checking user input against specific criteria using JavaScript. You can validate email formats, password strength, required fields, and provide real-time feedback to users.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What are DOM manipulation techniques?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        DOM manipulation lets you dynamically change HTML content, styles, and structure using JavaScript. You can add, remove, or modify elements without reloading the page.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabbed Interface Section -->
+        <section class="section">
+            <h2>📑 Tabbed Information Panel</h2>
+            <div class="tabs-container">
+                <div class="tab-buttons">
+                    <button class="tab-button active" data-tab="overview">Overview</button>
+                    <button class="tab-button" data-tab="features">Features</button>
+                    <button class="tab-button" data-tab="tips">Pro Tips</button>
+                </div>
+                <div class="tab-content active" id="overview">
+                    <h3>Welcome to Interactive Web Development!</h3>
+                    <p>This page demonstrates various JavaScript techniques including event handling, DOM manipulation, and form validation. Each section showcases different interactive elements that respond to user input.</p>
+                </div>
+                <div class="tab-content" id="features">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>🌙 Dark/Light theme toggle with smooth transitions</li>
+                        <li>🎮 Interactive counter with multiple controls</li>
+                        <li>📋 Collapsible FAQ sections</li>
+                        <li>📑 Tabbed interface navigation</li>
+                        <li>✅ Real-time form validation</li>
+                    </ul>
+                </div>
+                <div class="tab-content" id="tips">
+                    <h3>Development Tips</h3>
+                    <p><strong>Event Listeners:</strong> Always use addEventListener() for better control and the ability to attach multiple listeners.</p>
+                    <p><strong>Form Validation:</strong> Validate both on input and on submit for the best user experience.</p>
+                    <p><strong>Accessibility:</strong> Ensure your interactive elements are keyboard accessible and screen reader friendly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Validation Section -->
+        <section class="section">
+            <h2>📋 Advanced Form Validation</h2>
+            <div class="form-container">
+                <form id="registrationForm" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                        <div class="error" id="fullNameError"></div>
+                        <div class="success" id="fullNameSuccess">✓ Valid name format</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error" id="emailError"></div>
+                        <div class="success" id="emailSuccess">✓ Valid email address</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                        <div class="error" id="phoneError"></div>
+                        <div class="success" id="phoneSuccess">✓ Valid phone number</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required>
+                        <div class="error" id="passwordError"></div>
+                        <div class="success" id="passwordSuccess">✓ Strong password</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                        <div class="error" id="confirmPasswordError"></div>
+                        <div class="success" id="confirmPasswordSuccess">✓ Passwords match</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age Category</label>
+                        <select id="age" name="age">
+                            <option value="">Select your age range</option>
+                            <option value="18-25">18-25</option>
+                            <option value="26-35">26-35</option>
+                            <option value="36-50">36-50</option>
+                            <option value="50+">50+</option>
+                        </select>
+                        <div class="error" id="ageError"></div>
+                        <div class="success" id="ageSuccess">✓ Age category selected</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                        🚀 Submit Registration
+                    </button>
+
+                    <div class="form-success" id="formSuccess">
+                        <h3>🎉 Registration Successful!</h3>
+                        <p>Thank you for submitting the form. All validations passed successfully!</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // ==============================================
+        // PART 1: EVENT HANDLING AND INTERACTIVE ELEMENTS
+        // ==============================================
+
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️ Light Mode';
+        }
+
+        // Theme toggle event listener
+        themeToggle.addEventListener('click', function() {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.textContent = '☀️ Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.textContent = '🌙 Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // ==============================================
+        // PART 2: INTERACTIVE COUNTER GAME
+        // ==============================================
+
+        let counter = 0;
+        const counterDisplay = document.getElementById('counterDisplay');
+        const incrementBtn = document.getElementById('incrementBtn');
+        const decrementBtn = document.getElementById('decrementBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // Function to update counter display with animation
+        function updateCounter() {
+            counterDisplay.textContent = counter;
+            
+            // Add a brief scale animation for feedback
+            counterDisplay.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                counterDisplay.style.transform = 'scale(1)';
+            }, 150);
+
+            // Change color based on counter value
+            if (counter > 0) {
+                counterDisplay.style.color = '#27ae60';
+            } else if (counter < 0) {
+                counterDisplay.style.color = '#e74c3c';
+            } else {
+                counterDisplay.style.color = body.classList.contains('dark-mode') ? '#3498db' : '#2c3e50';
+            }
+        }
+
+        // Counter event listeners
+        incrementBtn.addEventListener('click', function() {
+            counter++;
+            updateCounter();
+        });
+
+        decrementBtn.addEventListener('click', function() {
+            counter--;
+            updateCounter();
+        });
+
+        resetBtn.addEventListener('click', function() {
+            counter = 0;
+            updateCounter();
+        });
+
+        // Keyboard shortcuts for counter (bonus feature)
+        document.addEventListener('keydown', function(event) {
+            if (event.key === '+' || event.key === '=') {
+                counter++;
+                updateCounter();
+            } else if (event.key === '-') {
+                counter--;
+                updateCounter();
+            } else if (event.key === 'r' || event.key === 'R') {
+                counter = 0;
+                updateCounter();
+            }
+        });
+
+        // ==============================================
+        // FAQ SECTION
+        // ==============================================
+
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            const icon = item.querySelector('.faq-icon');
+
+            question.addEventListener('click', function() {
+                // Close all other FAQ items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.querySelector('.faq-answer').classList.remove('active');
+                        otherItem.querySelector('.faq-icon').classList.remove('rotated');
+                    }
+                });
+
+                // Toggle current item
+                answer.classList.toggle('active');
+                icon.classList.toggle('rotated');
+            });
+        });
+
+        // ==============================================
+        // TABBED INTERFACE
+        // ==============================================
+
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+
+                // Add active class to clicked button and corresponding content
+                this.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // ==============================================
+        // PART 3: ADVANCED FORM VALIDATION
+        // ==============================================
+
+        const form = document.getElementById('registrationForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        // Validation functions
+        const validators = {
+            fullName: {
+                validate: (value) => {
+                    if (!value.trim()) return "Full name is required";
+                    if (value.trim().length < 2) return "Name must be at least 2 characters";
+                    if (!/^[a-zA-Z\s]+$/.test(value)) return "Name can only contain letters and spaces";
+                    return null;
+                },
+                element: document.getElementById('fullName'),
+                error: document.getElementById('fullNameError'),
+                success: document.getElementById('fullNameSuccess')
+            },
+
+            email: {
+                validate: (value) => {
+                    if (!value.trim()) return "Email address is required";
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(value)) return "Please enter a valid email address";
+                    return null;
+                },
+                element: document.getElementById('email'),
+                error: document.getElementById('emailError'),
+                success: document.getElementById('emailSuccess')
+            },
+
+            phone: {
+                validate: (value) => {
+                    if (value.trim() && !/^[\+]?[0-9\-\(\)\s]{10,}$/.test(value.replace(/\s/g, ''))) {
+                        return "Please enter a valid phone number";
+                    }
+                    return null;
+                },
+                element: document.getElementById('phone'),
+                error: document.getElementById('phoneError'),
+                success: document.getElementById('phoneSuccess')
+            },
+
+            password: {
+                validate: (value) => {
+                    if (!value) return "Password is required";
+                    if (value.length < 8) return "Password must be at least 8 characters";
+                    if (!/(?=.*[a-z])/.test(value)) return "Password must contain at least one lowercase letter";
+                    if (!/(?=.*[A-Z])/.test(value)) return "Password must contain at least one uppercase letter";
+                    if (!/(?=.*\d)/.test(value)) return "Password must contain at least one number";
+                    return null;
+                },
+                element: document.getElementById('password'),
+                error: document.getElementById('passwordError'),
+                success: document.getElementById('passwordSuccess')
+            },
+
+            confirmPassword: {
+                validate: (value) => {
+                    const password = document.getElementById('password').value;
+                    if (!value) return "Please confirm your password";
+                    if (value !== password) return "Passwords do not match";
+                    return null;
+                },
+                element: document.getElementById('confirmPassword'),
+                error: document.getElementById('confirmPasswordError'),
+                success: document.getElementById('confirmPasswordSuccess')
+            },
+
+            age: {
+                validate: (value) => {
+                    // Age is optional, so only validate if provided
+                    return null;
+                },
+                element: document.getElementById('age'),
+                error: document.getElementById('ageError'),
+                success: document.getElementById('ageSuccess')
+            }
+        };
+
+        // Function to validate individual field
+        function validateField(fieldName, showSuccess = true) {
+            const validator = validators[fieldName];
+            const value = validator.element.value;
+            const errorMsg = validator.validate(value);
+
+            // Reset classes and messages
+            validator.element.classList.remove('input-valid', 'input-invalid');
+            validator.error.classList.remove('show');
+            validator.success.classList.remove('show');
+
+            if (errorMsg) {
+                // Show error
+                validator.element.classList.add('input-invalid');
+                validator.error.textContent = errorMsg;
+                validator.error.classList.add('show');
+                return false;
+            } else if (value.trim() || fieldName === 'age') {
+                // Show success for non-empty fields (age is optional)
+                if (showSuccess && (value.trim() || (fieldName === 'age' && value))) {
+                    validator.element.classList.add('input-valid');
+                    validator.success.classList.add('show');
+                }
+                return true;
+            }
+            return true;
+        }
+
+        // Add real-time validation to all form fields
+        Object.keys(validators).forEach(fieldName => {
+            const element = validators[fieldName].element;
+            
+            // Validate on input (real-time)
+            element.addEventListener('input', function() {
+                validateField(fieldName, true);
+                
+                // Special case: if confirm password changes, revalidate password confirmation
+                if (fieldName === 'password') {
+                    const confirmPassword = document.getElementById('confirmPassword');
+                    if (confirmPassword.value) {
+                        validateField('confirmPassword', true);
+                    }
+                }
+            });
+
+            // Validate on blur (when user leaves field)
+            element.addEventListener('blur', function() {
+                validateField(fieldName, true);
+            });
+        });
+
+        // Form submission handler
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Validate all fields
+            let isValid = true;
+            Object.keys(validators).forEach(fieldName => {
+                if (!validateField(fieldName, true)) {
+                    isValid = false;
+                }
+            });
+
+            // If form is valid, show success message
+            if (isValid) {
+                // Hide the form and show success message
+                form.style.display = 'none';
+                formSuccess.style.display = 'block';
+
+                // Reset form after 5 seconds (for demo purposes)
+                setTimeout(() => {
+                    form.reset();
+                    form.style.display = 'block';
+                    formSuccess.style.display = 'none';
+                    
+                    // Reset all validation states
+                    Object.keys(validators).forEach(fieldName => {
+                        const validator = validators[fieldName];
+                        validator.element.classList.remove('input-valid', 'input-invalid');
+                        validator.error.classList.remove('show');
+                        validator.success.classList.remove('show');
+                    });
+                }, 5000);
+            } else {
+                // Focus on first invalid field
+                const firstInvalidField = form.querySelector('.input-invalid');
+                if (firstInvalidField) {
+                    firstInvalidField.focus();
+                }
+            }
+        });
+
+        // ==============================================
+        // ADDITIONAL INTERACTIVE FEATURES
+        // ==============================================
+
+        // Add subtle hover effects to sections
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(section => {
+            section.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+
+            section.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Add keyboard accessibility to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    this.click();
+                }
+            });
+        });
+
+        // Welcome message on page load
+        window.addEventListener('load', function() {
+            console.log('🚀 Interactive Web Page Loaded Successfully!');
+            console.log('💡 Try these keyboard shortcuts:');
+            console.log('   • +/= : Increment counter');
+            console.log('   • - : Decrement counter');
+            console.log('   • R : Reset counter');
+        });
+
+        // Add visual feedback for form submission attempts
+        let submitAttempts = 0;
+        form.addEventListener('submit', function() {
+            submitAttempts++;
+            console.log(`Form submission attempt #${submitAttempts}`);
+        });
+
+        // Easter egg: Konami code detection
+        let konamiCode = [];
+        const konamiSequence = [
+            'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+            'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
+            'KeyB', 'KeyA'
+        ];
+
+        document.addEventListener('keydown', function(event) {
+            konamiCode.push(event.code);
+            
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            
+            if (konamiCode.length === konamiSequence.length) {
+                if (konamiCode.every((key, index) => key === konamiSequence[index])) {
+                    // Easter egg activated!
+                    document.body.style.animation = 'rainbow 2s infinite';
+                    setTimeout(() => {
+                        document.body.style.animation = '';
+                    }, 10000);
+                    
+                    alert('🎉 Konami Code activated! You found the easter egg!');
+                    konamiCode = []; // Reset
+                }
+            }
+        });
+
+        // Add CSS animation for easter egg
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rainbow {
+                0% { filter: hue-rotate(0deg); }
+                25% { filter: hue-rotate(90deg); }
+                50% { filter: hue-rotate(180deg); }
+                75% { filter: hue-rotate(270deg); }
+                100% { filter: hue-rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>
